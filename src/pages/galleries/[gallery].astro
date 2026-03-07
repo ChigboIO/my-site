@@ -227,7 +227,7 @@ const hasCoverInFolder = coverImage
 </dialog>
 
 <script>
-  // Construir array de imágenes desde el DOM
+  // Build image array from the DOM
   function initGallery() {
     const grid = document.getElementById("gallery-grid");
     const lightbox = document.getElementById(
@@ -235,7 +235,7 @@ const hasCoverInFolder = coverImage
     ) as HTMLDialogElement | null;
     if (!grid || !lightbox) return;
 
-    // A partir de aquí TypeScript no lleva el narrowing a closures; usamos la variable local
+    // From here on TypeScript doesn't carry narrowing into closures; we use the local variable
     const lb = lightbox;
 
     const items = Array.from(
@@ -294,7 +294,7 @@ const hasCoverInFolder = coverImage
     });
   }
 
-  // Inicializar en primera carga y en navegaciones SPA (View Transitions)
+  // Initialize on first load and on SPA navigations (View Transitions)
   initGallery();
   document.addEventListener("astro:after-swap", initGallery);
 </script>

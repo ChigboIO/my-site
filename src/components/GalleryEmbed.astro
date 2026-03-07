@@ -24,12 +24,12 @@ type Props = {
 
 const { slug, limit = 6, showLink = true, cols = 3 } = Astro.props;
 
-// ── 1. Buscar la entrada de la colección por slug ────────────────────────────
+// ── 1. Find the collection entry by slug ────────────────────────────
 // All galleries are fetched (including drafts) so the embed works in preview;
 // the draft filter is applied by the author choosing not to publish the containing post.
 const allGalleries = await getCollection("galleries");
 const entry = allGalleries.find(g => {
-  // Normalizar separadores y quitar extensión para comparar solo el slug
+  // Normalize separators and remove extension to compare only the slug
   const normalized = g.id
     .replace(/\\/g, "/")
     .replace(/\/index\.(md|mdx)$/, "")
@@ -92,7 +92,7 @@ const gridClass = {
     </div>
   ) : (
     <figure class="gallery-embed not-prose" data-gallery-embed={slug}>
-      {/* ncabezado de la galería embebida */}
+      {/* Embedded gallery header */}
       <div class="ge-header">
         <svg
           class="ge-icon"
@@ -115,7 +115,7 @@ const gridClass = {
         {remaining > 0 && <span class="ge-count">+{remaining} more</span>}
       </div>
 
-      {/* Grid de imágenes */}
+      {/* Image grid */}
       {visibleImages.length > 0 ? (
         <ul
           class:list={["ge-grid", gridClass]}
@@ -297,13 +297,13 @@ const gridClass = {
           document.body.style.overflow = "";
         }
 
-        // Botones de las imágenes
+        // Image buttons
         items.forEach((btn, idx) => {
-          // Evitar duplicar listeners en re-init
+          // Avoid duplicating listeners on re-init
           btn.addEventListener("click", () => open(idx), { once: false });
         });
 
-        // Controles del lightbox
+        // Lightbox controls
         lb.querySelector("[data-lb-close]")?.addEventListener("click", close);
         lb.querySelector("[data-lb-prev]")?.addEventListener("click", () =>
           open(current - 1)
@@ -317,7 +317,7 @@ const gridClass = {
           if (e.target === dialog) close();
         });
 
-        // Teclado — sólo si ESTE lightbox está abierto
+        // Keyboard — only if THIS lightbox is open
         document.addEventListener("keydown", e => {
           if (!dialog.open) return;
           if (e.key === "Escape") close();
@@ -389,7 +389,7 @@ const gridClass = {
     }
   }
 
-  /* ── Ítem imagen ── */
+  /* ── Image item ── */
   .ge-item {
     position: relative;
     display: block;
@@ -436,7 +436,7 @@ const gridClass = {
     line-height: 1.3;
   }
 
-  /* ── Pie ── */
+  /* ── Footer ── */
   .ge-footer {
     display: flex;
     align-items: center;
