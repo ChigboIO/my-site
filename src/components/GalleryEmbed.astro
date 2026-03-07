@@ -1,15 +1,15 @@
 ---
 /**
- * GalleryEmbed — renderiza un grid inline de una galería dentro de un post MDX.
+ * GalleryEmbed — renders an inline grid of a gallery within an MDX post.
  *
- * Uso en un archivo .mdx:
- *   <GalleryEmbed slug="nombre-de-la-galeria" />
+ * Usage in a .mdx file:
+ *   <GalleryEmbed slug="gallery-name" />
  *
  * Props:
- *   slug      — nombre de la carpeta en src/data/galleries/ (requerido)
- *   limit     — número máximo de imágenes a mostrar (default: 6; 0 = todas)
- *   showLink  — mostrar enlace "Ver galería completa" (default: true)
- *   cols      — columnas del grid: 2 | 3 | 4 (default: 3)
+ *   slug      — folder name in src/data/galleries/ (required)
+ *   limit     — maximum number of images to show (default: 6; 0 = all)
+ *   showLink  — show "View full gallery" link (default: true)
+ *   cols      — grid columns: 2 | 3 | 4 (default: 3)
  */
 import type { ImageMetadata } from "astro";
 import { Image } from "astro:assets";
@@ -25,8 +25,8 @@ type Props = {
 const { slug, limit = 6, showLink = true, cols = 3 } = Astro.props;
 
 // ── 1. Buscar la entrada de la colección por slug ────────────────────────────
-// Se obtienen TODAS (incluyendo drafts) para que el embed funcione en preview;
-// el filtro de draft lo aplica el autor eligiendo no publicar el post que lo contenga.
+// All galleries are fetched (including drafts) so the embed works in preview;
+// the draft filter is applied by the author choosing not to publish the containing post.
 const allGalleries = await getCollection("galleries");
 const entry = allGalleries.find(g => {
   // Normalizar separadores y quitar extensión para comparar solo el slug
@@ -37,7 +37,7 @@ const entry = allGalleries.find(g => {
   return normalized === slug;
 });
 
-// ── 2. Cargar imágenes desde la carpeta con glob estático ────────────────────
+// ── 2. Load images from folder with static glob ────────────────────
 const allImages = import.meta.glob<{ default: ImageMetadata }>(
   "/src/data/galleries/**/*.{jpg,jpeg,png,webp,avif,gif,JPG,JPEG,PNG,WEBP}",
   { eager: true }
@@ -73,10 +73,10 @@ const folderImages: GalleryImage[] = Object.entries(allImages)
 const visibleImages = limit > 0 ? folderImages.slice(0, limit) : folderImages;
 const remaining = folderImages.length - visibleImages.length;
 
-// ID único para el lightbox (permite múltiples embeds en la misma página)
+// Unique ID for the lightbox (allows multiple embeds on the same page)
 const lbId = `ge-lb-${slug}`;
 
-// Clase CSS del grid según columnas solicitadas
+// CSS class for grid based on requested columns
 const gridClass = {
   2: "ge-grid-2",
   3: "ge-grid-3",
@@ -87,8 +87,8 @@ const gridClass = {
 {
   !entry ? (
     <div class="ge-error">
-      ⚠️ Galería <code>{slug}</code> no encontrada. Verifica que exista{" "}
-      <code>src/data/galleries/{slug}/index.md</code>.
+      ⚠️ Gallery <code>{slug}</code> not found. Verify that{" "}
+      <code>src/data/galleries/{slug}/index.md</code> exists.
     </div>
   ) : (
     <figure class="gallery-embed not-prose" data-gallery-embed={slug}>
@@ -112,7 +112,7 @@ const gridClass = {
           <rect x="14" y="14" width="7" height="7" rx="1" />
         </svg>
         <span class="ge-title">{entry.data.title}</span>
-        {remaining > 0 && <span class="ge-count">+{remaining} más</span>}
+        {remaining > 0 && <span class="ge-count">+{remaining} more</span>}
       </div>
 
       {/* Grid de imágenes */}
@@ -120,7 +120,7 @@ const gridClass = {
         <ul
           class:list={["ge-grid", gridClass]}
           role="list"
-          aria-label={`Galería: ${entry.data.title}`}
+          aria-label={`Gallery: ${entry.data.title}`}
         >
           {visibleImages.map((img, idx) => (
             <li>
@@ -128,7 +128,7 @@ const gridClass = {
                 class="ge-item group"
                 data-lb={lbId}
                 data-index={idx}
-                aria-label={`Ver imagen: ${img.alt}`}
+                aria-label={`View image: ${img.alt}`}
                 type="button"
               >
                 <Image
@@ -147,17 +147,17 @@ const gridClass = {
           ))}
         </ul>
       ) : (
-        <p class="ge-empty">Esta galería todavía no tiene imágenes.</p>
+        <p class="ge-empty">This gallery doesn’t have any images yet.</p>
       )}
 
-      {/* Pie: descripción + enlace a la galería completa */}
+      {/* Footer: description + link to full gallery */}
       <figcaption class="ge-footer">
         {entry.data.description && (
           <span class="ge-desc">{entry.data.description}</span>
         )}
         {showLink && (
           <a href={`/galleries/${slug}`} class="ge-link">
-            Ver galería completa
+            View full gallery
             <svg
               xmlns="http://www.w3.org/2000/svg"
               width="14"
@@ -183,13 +183,13 @@ const gridClass = {
 <dialog
   id={lbId}
   class="ge-lightbox"
-  aria-label={`Visor: ${entry?.data.title ?? slug}`}
+  aria-label={`Viewer: ${entry?.data.title ?? slug}`}
   aria-modal="true"
 >
   <button
     class="ge-lb-close"
     data-lb-close={lbId}
-    aria-label="Cerrar"
+    aria-label="Close"
     type="button"
   >
     <svg
@@ -210,7 +210,7 @@ const gridClass = {
   <button
     class="ge-lb-nav ge-lb-prev"
     data-lb-prev={lbId}
-    aria-label="Anterior"
+    aria-label="Previous"
     type="button"
   >
     <svg
@@ -235,7 +235,7 @@ const gridClass = {
   <button
     class="ge-lb-nav ge-lb-next"
     data-lb-next={lbId}
-    aria-label="Siguiente"
+    aria-label="Next"
     type="button"
   >
     <svg
@@ -256,7 +256,7 @@ const gridClass = {
 
 <script>
   function initEmbeds() {
-    // Inicializar todos los gallery-embeds que haya en la página
+    // Initialize all gallery-embeds on the page
     document
       .querySelectorAll<HTMLElement>("[data-gallery-embed]")
       .forEach(embed => {
@@ -312,7 +312,7 @@ const gridClass = {
           open(current + 1)
         );
 
-        // Cerrar al clic en el backdrop
+        // Close on backdrop click
         lb.addEventListener("click", e => {
           if (e.target === dialog) close();
         });
@@ -332,7 +332,7 @@ const gridClass = {
 </script>
 
 <style>
-  /* ── Contenedor ── */
+  /* ── Container ── */
   .gallery-embed {
     margin-block: 2rem;
     border: 1px solid color-mix(in srgb, var(--border) 30%, transparent);
@@ -340,7 +340,7 @@ const gridClass = {
     overflow: hidden;
   }
 
-  /* ── Encabezado ── */
+  /* ── Header ── */
   .ge-header {
     display: flex;
     align-items: center;

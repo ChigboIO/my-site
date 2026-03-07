@@ -3,7 +3,7 @@ import { SITE } from "@/config";
 import loadGoogleFonts from "../loadGoogleFont";
 
 export default async () => {
-  // Obtenemos el hostname limpio (ej: midominio.com)
+  // Get the clean hostname (e.g.: mydomain.com)
   const hostname = new URL(SITE.website).hostname;
 
   return satori(
@@ -17,15 +17,15 @@ export default async () => {
           flexDirection: "column",
           alignItems: "center",
           justifyContent: "center",
-          backgroundColor: "#0f172a", // Fondo oscuro (Slate 900)
+          backgroundColor: "#0f172a", // Dark background (Slate 900)
           backgroundImage:
-            "radial-gradient(circle at 25px 25px, #1e293b 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1e293b 2%, transparent 0%)", // Patrón sutil de puntos (opcional, si no te gusta bórralo)
+            "radial-gradient(circle at 25px 25px, #1e293b 2%, transparent 0%), radial-gradient(circle at 75px 75px, #1e293b 2%, transparent 0%)", // Subtle dot pattern (optional)
           backgroundSize: "100px 100px",
           color: "white",
           position: "relative",
         },
         children: [
-          // 1. Gradiente Decorativo Superior Derecho (Púrpura)
+          // 1. Decorative Top-Right Gradient (Purple)
           {
             type: "div",
             props: {
@@ -42,7 +42,7 @@ export default async () => {
               },
             },
           },
-          // 2. Gradiente Decorativo Inferior Izquierdo (Indigo)
+          // 2. Decorative Bottom-Left Gradient (Indigo)
           {
             type: "div",
             props: {
@@ -60,7 +60,7 @@ export default async () => {
             },
           },
 
-          // 3. Contenedor Central
+          // 3. Central Container
           {
             type: "div",
             props: {
@@ -74,7 +74,7 @@ export default async () => {
                 width: "90%",
               },
               children: [
-                // Título del Sitio (HERO)
+                // Site Title (HERO)
                 {
                   type: "h1",
                   props: {
@@ -91,27 +91,27 @@ export default async () => {
                   },
                 },
 
-                // Línea separadora pequeña
+                // Small separator line
                 {
                   type: "div",
                   props: {
                     style: {
                       width: "80px",
                       height: "6px",
-                      backgroundColor: "#818cf8", // Acento Indigo
+                      backgroundColor: "#818cf8", // Accent Indigo
                       borderRadius: "4px",
                       marginBottom: "30px",
                     },
                   },
                 },
 
-                // Descripción del sitio
+                // Site description
                 {
                   type: "p",
                   props: {
                     style: {
                       fontSize: 36,
-                      color: "#cbd5e1", // Slate 300 (gris claro)
+                      color: "#cbd5e1", // Slate 300 (light gray)
                       maxWidth: "80%", // Para que no se estire demasiado a los lados
                       margin: 0,
                       lineHeight: 1.4,
@@ -124,7 +124,7 @@ export default async () => {
             },
           },
 
-          // 4. Footer: URL del sitio (Pill design)
+          // 4. Footer: Site URL (Pill design)
           {
             type: "div",
             props: {
@@ -144,7 +144,7 @@ export default async () => {
                 props: {
                   style: {
                     fontSize: 24,
-                    color: "#94a3b8", // Texto sutil
+                    color: "#94a3b8", // Subtle text
                     fontWeight: 600,
                     letterSpacing: "1px",
                   },

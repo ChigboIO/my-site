@@ -4,7 +4,7 @@ export const SITE = {
   profile: "https://github.com/chigboio",
   desc: "My personal website and blog",
   title: "Chigbo",
-  ogImage: "devosfera-og.webp", // ubicado en la carpeta public
+  ogImage: "devosfera-og.webp", // located in the public folder
   lightAndDarkMode: true,
   postPerIndex: 6,
   postPerPage: 8,
@@ -22,9 +22,9 @@ export const SITE = {
   lang: "en", // "es", // html lang code. Set this empty and default will be "en"
   timezone: "America/Chicago", // Default global timezone (IANA format) https://en.wikipedia.org/wiki/List_of_tz_database_time_zones
   introAudio: {
-    enabled: false, // mostrar/ocultar el reproductor en el hero
-    src: "/audio/intro-web.mp3", // ruta al archivo (relativa a /public)
-    label: "INTRO.MP3", // etiqueta display en el reproductor
-    duration: 30, // duración en segundos (para la barra de progreso fija)
+    enabled: false, // show/hide the player in the hero
+    src: "/audio/intro-web.mp3", // path to the file (relative to /public)
+    label: "INTRO.MP3", // display label in the player
+    duration: 30, // duration in seconds (for the fixed progress bar)
   },
 } as const;
