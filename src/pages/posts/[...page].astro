@@ -29,7 +29,6 @@ const totalPosts = page.total;
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
       <div class="aurora-orb aurora-orb-3"></div>
-      <div class="aurora-mouse" data-posts-mouse></div>
       <div class="relative z-10">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
           <span class="glow-text">Posts</span>
@@ -83,12 +82,12 @@ const totalPosts = page.total;
             </p>
           </div>
         ) : (
-          <ul class="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
+          <ul class="grid grid-cols-1 gap-6 sm:grid-cols-1 lg:grid-cols-1">
             {page.data.map((data: any) => <Card {...data} />)}
           </ul>
         )
       }
-      
+
       <div data-pagination-wrapper>
         <Pagination {page} />
       </div>
@@ -100,7 +99,7 @@ const totalPosts = page.total;
 
 <script>
   let cleanupController: AbortController | null = null;
-  
+
   function initPostsPage() {
     if (cleanupController) cleanupController.abort();
     cleanupController = new AbortController();
@@ -156,7 +155,7 @@ const totalPosts = page.total;
       // Toggle default posts grid visibility when typing
       const input = container.querySelector(".pagefind-ui__search-input") as HTMLInputElement;
       const defaultContainer = document.querySelector("[data-default-posts-container]") as HTMLElement;
-      
+
       if (input && defaultContainer) {
         const toggleVisibility = () => {
           const hasValue = input.value.trim().length > 0;
@@ -168,7 +167,7 @@ const totalPosts = page.total;
         };
 
         input.addEventListener("input", toggleVisibility, { signal });
-        
+
         // Handle clear button
         const clearBtn = container.querySelector(".pagefind-ui__search-clear");
         if (clearBtn) {
@@ -190,7 +189,7 @@ const totalPosts = page.total;
           }
         }
       };
-      
+
       // Use capture mode to intercept before the global modal listener
       document.addEventListener("keydown", handleCmdK, { signal, capture: true });
 
@@ -288,29 +287,6 @@ const totalPosts = page.total;
     }
   }
 
-  .aurora-mouse {
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 18%, transparent),
-      color-mix(in srgb, var(--color-border) 8%, transparent) 40%,
-      transparent 70%
-    );
-    filter: blur(50px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    transform: translate(
-      calc(var(--mx, 0px) - 175px),
-      calc(var(--my, 0px) - 175px)
-    );
-    will-change: transform;
-    z-index: 1;
-  }
-
   .glow-text {
     background: linear-gradient(
       135deg,
@@ -372,7 +348,7 @@ const totalPosts = page.total;
     background: color-mix(in srgb, var(--accent) 8%, transparent);
     color: var(--accent);
     margin-bottom: 1.5rem;
-    box-shadow: 
+    box-shadow:
       0 0 0 1px color-mix(in srgb, var(--accent) 15%, transparent),
       0 10px 30px -10px color-mix(in srgb, var(--accent) 25%, transparent);
     animation: empty-float 4s ease-in-out infinite alternate;

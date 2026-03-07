@@ -20,7 +20,6 @@ const { frontmatter } = Astro.props;
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
       <div class="aurora-orb aurora-orb-3"></div>
-      <div class="aurora-mouse" data-about-mouse></div>
       <div class="hero-content">
         <div class="avatar-ring">
           <div class="avatar-glow"></div>
@@ -49,65 +48,6 @@ const { frontmatter } = Astro.props;
   </main>
   <Footer />
 </Layout>
-
-<script>
-  let aboutCleanup: AbortController | null = null;
-
-  document.addEventListener("astro:page-load", () => {
-    // Cleanup previous listeners
-    if (aboutCleanup) aboutCleanup.abort();
-    aboutCleanup = new AbortController();
-    const { signal } = aboutCleanup;
-
-    const hero = document.querySelector("[data-about-hero]") as HTMLElement;
-    const mouseOrb = document.querySelector(
-      "[data-about-mouse]"
-    ) as HTMLElement;
-
-    if (hero && mouseOrb) {
-      hero.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = hero.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            mouseOrb.style.setProperty("--mx", `${x}px`);
-            mouseOrb.style.setProperty("--my", `${y}px`);
-            mouseOrb.style.opacity = "1";
-          });
-        },
-        { signal }
-      );
-
-      hero.addEventListener(
-        "mouseleave",
-        () => {
-          mouseOrb.style.opacity = "0";
-        },
-        { signal }
-      );
-    }
-
-    // Badge hover ripple
-    const badges = document.querySelectorAll("[data-badge]");
-    badges.forEach(badge => {
-      badge.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = (badge as HTMLElement).getBoundingClientRect();
-            const x = (e as MouseEvent).clientX - rect.left;
-            const y = (e as MouseEvent).clientY - rect.top;
-            (badge as HTMLElement).style.setProperty("--bx", `${x}px`);
-            (badge as HTMLElement).style.setProperty("--by", `${y}px`);
-          });
-        },
-        { signal }
-      );
-    });
-  });
-</script>
 
 <style>
   .about-hero {
@@ -198,7 +138,7 @@ const { frontmatter } = Astro.props;
   }
 
   /* Mouse-follow aurora */
-  .aurora-mouse {
+  /* .aurora-mouse {
     position: absolute;
     width: 400px;
     height: 400px;
@@ -219,7 +159,7 @@ const { frontmatter } = Astro.props;
     );
     will-change: transform;
     z-index: 1;
-  }
+  } */
 
   .hero-content {
     position: relative;

@@ -18,7 +18,6 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
       <div class="aurora-orb aurora-orb-3"></div>
-      <div class="aurora-mouse" data-search-mouse></div>
       <div class="relative z-10">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
           <span class="glow-text">Buscar</span>
@@ -31,8 +30,6 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
 
     <!-- Search container -->
     <div class="search-container" data-search-card>
-      <div class="search-aurora" data-card-aurora></div>
-      <div class="search-border-glow" data-card-border></div>
       <div class="search-inner">
         <div id="pagefind-search" class="premium-search" transition:persist data-backurl={backUrl}>
         </div>
@@ -41,78 +38,6 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
   </main>
   <Footer />
 </Layout>
-
-<script>
-  let searchCleanup: AbortController | null = null;
-
-  document.addEventListener("astro:page-load", () => {
-    // Cleanup previous listeners
-    if (searchCleanup) searchCleanup.abort();
-    searchCleanup = new AbortController();
-    const { signal } = searchCleanup;
-
-    // Hero mouse-follow
-    const hero = document.querySelector("[data-search-hero]") as HTMLElement;
-    const heroMouse = document.querySelector(
-      "[data-search-mouse]"
-    ) as HTMLElement;
-    if (hero && heroMouse) {
-      hero.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = hero.getBoundingClientRect();
-            heroMouse.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-            heroMouse.style.setProperty("--my", `${e.clientY - rect.top}px`);
-            heroMouse.style.opacity = "1";
-          });
-        },
-        { signal }
-      );
-      hero.addEventListener(
-        "mouseleave",
-        () => {
-          heroMouse.style.opacity = "0";
-        },
-        { signal }
-      );
-    }
-
-    // Search card mouse-follow
-    const card = document.querySelector("[data-search-card]") as HTMLElement;
-    const aurora = card?.querySelector("[data-card-aurora]") as HTMLElement;
-    const border = card?.querySelector("[data-card-border]") as HTMLElement;
-    if (card && aurora) {
-      card.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = card.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            aurora.style.setProperty("--mx", `${x}px`);
-            aurora.style.setProperty("--my", `${y}px`);
-            aurora.style.opacity = "1";
-            if (border) {
-              border.style.setProperty("--mx", `${x}px`);
-              border.style.setProperty("--my", `${y}px`);
-              border.style.opacity = "1";
-            }
-          });
-        },
-        { signal }
-      );
-      card.addEventListener(
-        "mouseleave",
-        () => {
-          aurora.style.opacity = "0";
-          if (border) border.style.opacity = "0";
-        },
-        { signal }
-      );
-    }
-  });
-</script>
 
 <script>
   function initSearch() {
@@ -268,29 +193,6 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
     }
   }
 
-  .aurora-mouse {
-    position: absolute;
-    width: 350px;
-    height: 350px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 18%, transparent),
-      color-mix(in srgb, var(--color-border) 8%, transparent) 40%,
-      transparent 70%
-    );
-    filter: blur(50px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.4s ease;
-    transform: translate(
-      calc(var(--mx, 0px) - 175px),
-      calc(var(--my, 0px) - 175px)
-    );
-    will-change: transform;
-    z-index: 1;
-  }
-
   .glow-text {
     background: linear-gradient(
       135deg,
@@ -328,52 +230,6 @@ const backUrl = SITE.showBackButton ? `${Astro.url.pathname}` : "/";
     box-shadow:
       0 8px 30px -8px color-mix(in srgb, var(--color-accent) 10%, transparent),
       0 0 0 1px color-mix(in srgb, var(--color-accent) 6%, transparent);
-  }
-
-  .search-aurora {
-    position: absolute;
-    width: 300px;
-    height: 300px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 18%, transparent),
-      color-mix(in srgb, var(--color-border) 8%, transparent) 40%,
-      transparent 70%
-    );
-    filter: blur(40px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    transform: translate(
-      calc(var(--mx, 0px) - 150px),
-      calc(var(--my, 0px) - 150px)
-    );
-    will-change: transform;
-    z-index: 0;
-  }
-
-  .search-border-glow {
-    position: absolute;
-    width: 150px;
-    height: 150px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 30%, transparent),
-      transparent 70%
-    );
-    filter: blur(20px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    transform: translate(
-      calc(var(--mx, 0px) - 75px),
-      calc(var(--my, 0px) - 75px)
-    );
-    will-change: transform;
-    z-index: 0;
-    mix-blend-mode: screen;
   }
 
   .search-inner {

@@ -30,7 +30,6 @@ const maxCount = Math.max(...tagsWithCount.map(t => t.count));
       <div class="aurora-orb aurora-orb-1"></div>
       <div class="aurora-orb aurora-orb-2"></div>
       <div class="aurora-orb aurora-orb-3"></div>
-      <div class="aurora-mouse-follow" data-aurora-mouse></div>
       <div class="relative z-10">
         <h1 class="text-3xl font-bold tracking-tight sm:text-4xl">
           <span class="glow-text">Etiquetas</span>
@@ -61,8 +60,6 @@ const maxCount = Math.max(...tagsWithCount.map(t => t.count));
               class="tag-card group"
               data-tag-card
             >
-              <div class="tag-aurora" data-tag-aurora />
-              <div class="tag-border-glow" data-tag-border />
               <div class="tag-content">
                 <div class="flex items-center gap-1.5">
                   <IconHash class="size-5 text-accent opacity-60 transition-opacity group-hover:opacity-100" />
@@ -89,81 +86,6 @@ const maxCount = Math.max(...tagsWithCount.map(t => t.count));
   </main>
   <Footer />
 </Layout>
-
-<script>
-  let tagsCleanup: AbortController | null = null;
-
-  document.addEventListener("astro:page-load", () => {
-    // Cleanup previous listeners
-    if (tagsCleanup) tagsCleanup.abort();
-    tagsCleanup = new AbortController();
-    const { signal } = tagsCleanup;
-
-    // Hero mouse-follow aurora
-    const hero = document.querySelector("[data-aurora-hero]") as HTMLElement;
-    const heroMouse = document.querySelector(
-      "[data-aurora-mouse]"
-    ) as HTMLElement;
-    if (hero && heroMouse) {
-      hero.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = hero.getBoundingClientRect();
-            const x = e.clientX - rect.left;
-            const y = e.clientY - rect.top;
-            heroMouse.style.setProperty("--mx", `${x}px`);
-            heroMouse.style.setProperty("--my", `${y}px`);
-            heroMouse.style.opacity = "1";
-          });
-        },
-        { signal }
-      );
-      hero.addEventListener(
-        "mouseleave",
-        () => {
-          heroMouse.style.opacity = "0";
-        },
-        { signal }
-      );
-    }
-
-    // Tag cards mouse-follow aurora
-    const tagCards = document.querySelectorAll("[data-tag-card]");
-    tagCards.forEach(card => {
-      const aurora = card.querySelector("[data-tag-aurora]") as HTMLElement;
-      const border = card.querySelector("[data-tag-border]") as HTMLElement;
-      if (!aurora || !border) return;
-
-      card.addEventListener(
-        "mousemove",
-        e => {
-          requestAnimationFrame(() => {
-            const rect = (card as HTMLElement).getBoundingClientRect();
-            const x = (e as MouseEvent).clientX - rect.left;
-            const y = (e as MouseEvent).clientY - rect.top;
-            aurora.style.setProperty("--mx", `${x}px`);
-            aurora.style.setProperty("--my", `${y}px`);
-            aurora.style.opacity = "1";
-            border.style.setProperty("--mx", `${x}px`);
-            border.style.setProperty("--my", `${y}px`);
-            border.style.opacity = "1";
-          });
-        },
-        { signal }
-      );
-
-      card.addEventListener(
-        "mouseleave",
-        () => {
-          aurora.style.opacity = "0";
-          border.style.opacity = "0";
-        },
-        { signal }
-      );
-    });
-  });
-</script>
 
 <style>
   /* ===== Hero ===== */
@@ -351,30 +273,6 @@ const maxCount = Math.max(...tagsWithCount.map(t => t.count));
       0 10px 40px -10px color-mix(in srgb, var(--color-accent) 15%, transparent),
       0 0 0 1px color-mix(in srgb, var(--color-accent) 8%, transparent),
       inset 0 1px 0 color-mix(in srgb, var(--color-accent) 6%, transparent);
-  }
-
-  /* Mouse-follow aurora inside card */
-  .tag-aurora {
-    position: absolute;
-    width: 200px;
-    height: 200px;
-    border-radius: 50%;
-    background: radial-gradient(
-      circle,
-      color-mix(in srgb, var(--color-accent) 22%, transparent),
-      color-mix(in srgb, var(--color-border) 10%, transparent) 40%,
-      transparent 70%
-    );
-    filter: blur(35px);
-    pointer-events: none;
-    opacity: 0;
-    transition: opacity 0.35s ease;
-    transform: translate(
-      calc(var(--mx, 0px) - 100px),
-      calc(var(--my, 0px) - 100px)
-    );
-    will-change: transform;
-    z-index: -1;
   }
 
   /* Mouse-follow border glow */
