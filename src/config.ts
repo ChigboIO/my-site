@@ -3,7 +3,7 @@ export const SITE = {
   author: "Emmanuel Chigbo",
   profile: "https://github.com/chigboio",
   desc: "My personal website and blog",
-  title: "Emmanuel Chigbo",
+  title: "Chigbo",
   ogImage: "devosfera-og.webp", // ubicado en la carpeta public
   lightAndDarkMode: true,
   postPerIndex: 6,
