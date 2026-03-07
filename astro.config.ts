@@ -65,6 +65,19 @@ export default defineConfig({
     preserveScriptOrder: true,
     fonts: [
       {
+        name: "iA Writer Mono",
+        cssVariable: "--font-ia-writer-mono",
+        fallbacks: ["monospace"],
+        provider: fontProviders.local(),
+        options: {
+          variants: [
+            {
+              src: ["./src/assets/fonts/ia-writer-mono_5.2.5_latin-400-normal.woff2"],
+            },
+          ],
+        },
+      },
+      {
         name: "Wotfard",
         cssVariable: "--font-wotfard",
         fallbacks: ["sans-serif"],

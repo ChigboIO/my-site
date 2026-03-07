@@ -13,7 +13,7 @@ html[data-theme="light"] {
 }
 
 html[data-theme="dark"] {
-  --background: #10131a;
+  --background: #2c303a;
   --foreground: #f6f7f8;
   --accent: #008fec;
   --muted: #212f3f;
@@ -21,7 +21,8 @@ html[data-theme="dark"] {
 }
 
 @theme inline {
-  --font-app: var(--font-wotfard);
+  /* --font-app: var(--font-wotfard); */
+  --font-app: var(--font-ia-writer-mono);
   --font-sriracha: var(--font-sriracha);
   --font-cartograph: var(--font-cartograph);
   --color-background: var(--background);
@@ -49,16 +50,20 @@ i {
     scrollbar-width: auto;
     scrollbar-color: var(--color-muted) transparent;
   }
+
   html {
     @apply overflow-y-scroll scroll-smooth;
   }
+
   body {
     @apply flex min-h-svh flex-col bg-background font-app text-foreground selection:bg-accent/75 selection:text-background;
   }
+
   a,
   button {
     @apply outline-offset-1 outline-accent focus-visible:no-underline focus-visible:outline-2 focus-visible:outline-dashed;
   }
+
   button:not(:disabled),
   [role="button"]:not(:disabled) {
     cursor: pointer;
@@ -66,7 +71,7 @@ i {
 }
 
 @utility max-w-app {
-  @apply max-w-4xl xl:max-w-5xl;
+  @apply max-w-3xl xl:max-w-4xl;
 }
 
 @utility app-layout {
