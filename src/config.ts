@@ -11,7 +11,7 @@ export const SITE = {
   postPerPage: 8,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showArchives: false,
-  showGalleries: false,
+  showGalleries: true,
   showBackButton: true, // show back button in post detail
   editPost: {
     enabled: false,
