@@ -3,28 +3,32 @@ layout: ../layouts/AboutLayout.astro
 title: "About"
 ---
 
-Welcome to my digital corner. I'm a **developer** and **student** passionate about technology, video games, and building things that live on the internet.
+Hi, welcome to my website.
 
 ## Who am I?
 
-My name is Andrés, and for as long as I can remember I've always been curious about how things work — from taking apart toys as a kid to taking apart someone else's code at 2 AM. I'm currently studying engineering while developing projects that challenge me to learn something new every day.
-
-When I'm not coding, I'm probably in some virtual world exploring maps, completing missions, or competing online. Video games aren't just my hobby — they also taught me how to solve problems, work as a team, and above all, not to give up after attempt #847.
+My name is Emmanuel. I love learning, and building software.
 
 ## What I do
 
-- **Web development** — I love building modern web experiences with technologies like Astro, React, TypeScript, and everything the JavaScript ecosystem has to offer.
-- **Open Source** — I believe in the power of open source. You can find my projects on [GitHub](https://github.com/0xdres/).
-- **Continuous learning** — I'm always exploring new tools, frameworks, and concepts. Technology evolves fast and I like to keep up with the pace.
+I work as a software engineer at GitHub.
 
-## Gaming
+## My Experience
 
-Video games are part of my DNA. From epic RPGs to competitive shooters, I enjoy practically any genre. It's that space where creativity meets strategy and pure fun.
+### Softare Engineer @ GitHub Inc
 
-## This blog
+<em>Chicago, IL. USA</em>
 
-**Devosfera** was born as a space to document my journey as a developer, share what I learn, and connect with people who share the same passions. Here you'll find posts about development, technology, and the occasional random late-night thought.
+I currently work as a Software Engineer at GitHub Inc
 
-If you want to connect, don't hesitate to find me on [GitHub](https://github.com/0xdres/), [X](https://x.com/avdyen), or [LinkedIn](https://www.linkedin.com/in/avdyan/). It's always great to meet cool people from the community.
+### Software Engineer @ GitHub Canada ULC
 
-> _"Code is poetry, but with more semicolons."_ — Me, probably
+<em>Toronto, ON. Canada</em>
+
+I worked as a Software Engineer for GitHub Canada ULC
+
+### Senior Software Engineer @ Andela
+
+<i>Lagos, Nigeria</i>
+
+I worked as a Software Engineer at Andela. Providing engineering services to Andela's clients including GitHub, Hingeto, Fundera and Daybear.

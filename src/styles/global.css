@@ -6,14 +6,14 @@
 :root,
 html[data-theme="light"] {
   --background: #f2f5ec;
-  --foreground: #353538;
+  --foreground: #242424;
   --accent: #1158d1;
   --muted: #bbc789;
   --border: #7cadff;
 }
 
 html[data-theme="dark"] {
-  --background: #2c303a;
+  --background: #1f232d;
   --foreground: #f6f7f8;
   --accent: #008fec;
   --muted: #212f3f;
@@ -71,7 +71,7 @@ i {
 }
 
 @utility max-w-app {
-  @apply max-w-3xl xl:max-w-4xl;
+  @apply max-w-3xl xl:max-w-3xl;
 }
 
 @utility app-layout {

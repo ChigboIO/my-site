@@ -1,7 +1,8 @@
 export const SITE = {
-  website: "https://devosfera.vercel.app/",
+  website: "https://chigbo.vercel.app/",
   author: "Emmanuel Chigbo",
   profile: "https://github.com/chigboio",
+  linkedIn: "https://linkedin.com/in/chigboemmanuel/",
   desc: "My personal website and blog",
   title: "Chigbo",
   ogImage: "devosfera-og.webp", // located in the public folder
@@ -10,7 +11,7 @@ export const SITE = {
   postPerPage: 8,
   scheduledPostMargin: 15 * 60 * 1000, // 15 minutes
   showArchives: false,
-  showGalleries: true,
+  showGalleries: false,
   showBackButton: true, // show back button in post detail
   editPost: {
     enabled: false,

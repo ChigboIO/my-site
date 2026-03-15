@@ -16,7 +16,7 @@ import IntroAudio from "@/components/IntroAudio.astro";
 const posts = await getCollection("blog");
 
 const sortedPosts = getSortedPosts(posts);
-const featuredPosts = sortedPosts.filter(({ data }) => data.featured);
+const featuredPosts = sortedPosts.filter(({ data }) => data.featured).sort(() => 0.5 - Math.random()).slice(0, 2);
 const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
 ---
 
@@ -41,14 +41,15 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
             <span class="relative inline-flex h-2 w-2 rounded-full bg-accent"
             ></span>
           </span>
-          <span class="text-accent">~</span>/ready-to-go <span
+          <span class="text-accent">~</span>/man echigbo <span
             class="opacity-40">$</span
           >
         </div>
 
         <!-- Title -->
+        <h1 class="text-xl lg:text-2xl mt-3 mb-2">Hi! I'm</h1>
         <h1
-          class="hero-title mb-3 text-5xl leading-[1.1] font-bold tracking-tight sm:text-6xl lg:text-7xl"
+        class="hero-title mb-3 text-3xl leading-[1.1] font-bold tracking-tight sm:text-6xl lg:text-4xl"
         >
           {SITE.author}
           <a
@@ -84,17 +85,14 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
         <p
           class="mt-7 max-w-xl text-base leading-relaxed opacity-75 sm:text-lg"
         >
-          A space where curiosity becomes code. Exploring
-          web development, software architecture, and everything that makes the
-          tech world go round.
+          I'm a software engineer at GitHub. I love learning, and building software. Check some of my projects <LinkButton href="/projects" class="underline hover:text-accent">here</LinkButton> and my blog posts <LinkButton href="/blog" class="underline hover:text-accent">here</LinkButton>. For my professional background, you can find me on <LinkButton href={SITE.linkedIn} class="underline hover:text-accent" target="_blank">LinkedIn</LinkButton>.
         </p>
         <div class="mt-8 flex flex-col sm:flex-row sm:items-center gap-4">
           <p class="text-sm opacity-50 flex-shrink-0">
-            Written by
+            Signed by
             <LinkButton
               class="font-medium underline decoration-dashed underline-offset-4 hover:text-accent"
-              href={SITE.profile}
-              target="_blank"
+              href="/"
             >
               {SITE.author}
             </LinkButton>
@@ -165,7 +163,7 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
           <div class="mt-8 mb-4 flex justify-center w-full">
             <LinkButton
               href="/posts/"
-              class="group inline-flex items-center w-full sm:w-auto justify-center gap-2 rounded-xl border border-accent/20 bg-accent/10 px-8 py-4 text-base font-bold text-accent transition-all duration-300 hover:border-accent hover:bg-accent/20 hover:shadow-xl hover:shadow-accent/20 hover:-translate-y-0.5"
+              class="group inline-flex items-center w-full sm:w-auto justify-center gap-2 rounded-xl border border-accent/20 bg-accent/10 px-8 py-4 text-base font-bold text-accent transition-all duration-300 hover:border-accent hover:bg-accent/20"
             >
               Explore all posts
               <IconArrowRight
@@ -217,14 +215,5 @@ const recentPosts = sortedPosts.filter(({ data }) => !data.featured);
     if (indexLayout) {
       sessionStorage.setItem("backUrl", "/");
     }
-
-    // ── Card glow follow cursor ──
-    document.querySelectorAll<HTMLElement>(".card-glow").forEach(card => {
-      card.addEventListener("mousemove", (e: MouseEvent) => {
-        const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mouse-x", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--mouse-y", `${e.clientY - rect.top}px`);
-      });
-    });
   });
 </script>
