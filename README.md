@@ -1,12 +1,8 @@
-# Devosfera Blog
+# Chigbo Blog
 
-Heavily customized version of the [AstroPaper](https://github.com/satnaing/astro-paper) theme with a **Terminal/Cyberpunk** aesthetic, image galleries, global search modal, and dozens of visual and interactive improvements.
+This is my website that is based on [Devosfera Blog](https://github.com/0xdres/astro-devosfera) customized version of the [AstroPaper](https://github.com/satnaing/astro-paper) theme with a **Terminal/Cyberpunk** aesthetic, image galleries, global search modal, and dozens of visual and interactive improvements.
 
-**🌐 Live demo:** [devosfera.vercel.app](https://devosfera.vercel.app)
-
-![Devosfera OG](public/devosfera-og.webp)
-
-> **Note:** This project is primarily my personal blog. If anyone wishes to use it, feel free to delete all entries and edit the settings freely.
+**🌐 Live demo:** [chigbo.vercel.app](https://chigbo.vercel.app)
 
 ---
 
