@@ -9,12 +9,12 @@ import {
   INTRO,
   EXPERIENCE,
   EDUCATION,
+  SKILLS,
   type ResumeCompany,
 } from "@/data/resume";
 
 const sections: { title: string; companies: ResumeCompany[] }[] = [
   { title: "Experience", companies: EXPERIENCE },
-  { title: "Education", companies: EDUCATION },
 ].filter(section => section.companies.length > 0);
 
 const metaDescription =
@@ -74,7 +74,7 @@ const profileSchema = {
             type="button"
             class="no-print inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 text-sm text-accent transition hover:bg-accent/20"
           >
-            Download PDF
+            Print
           </button>
         </div>
       </header>
@@ -180,6 +180,44 @@ const profileSchema = {
             </div>
           </div>
         ))
+      }
+
+      {
+        EDUCATION.length > 0 && (
+          <div class="mb-14">
+            <h2 class="mb-8 text-xl font-semibold">Education</h2>
+            <ul class="space-y-3">
+              {EDUCATION.flatMap(school =>
+                school.positions.map(position => (
+                  <li class="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-0.5">
+                    <span class="text-base">
+                      <span class="font-semibold">{school.company}</span>
+                      <span class="opacity-80"> — {position.role}</span>
+                    </span>
+                    <span class="font-cartograph text-xs opacity-60 sm:text-sm">
+                      {position.startDate} — {position.endDate ?? "Present"}
+                    </span>
+                  </li>
+                ))
+              )}
+            </ul>
+          </div>
+        )
+      }
+
+      {
+        SKILLS.length > 0 && (
+          <div class="mb-14">
+            <h2 class="mb-8 text-xl font-semibold">Skills</h2>
+            <ul class="flex flex-wrap gap-1.5">
+              {SKILLS.map(skill => (
+                <li class="rounded-full border border-border/40 bg-muted/20 px-2.5 py-0.5 text-xs">
+                  {skill}
+                </li>
+              ))}
+            </ul>
+          </div>
+        )
       }
     </section>
   </main>

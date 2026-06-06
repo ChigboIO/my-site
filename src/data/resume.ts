@@ -36,21 +36,21 @@ export interface ResumeCompany {
 
 export const INTRO = {
   heading: "About me",
-  body: "Hi! My name is Emmanuel — I love learning and building software. I currently work as a Software Engineer at GitHub.",
+  body: "Hi! My name is Emmanuel Chigbo — I love learning and building software. I am a Software Engineer at GitHub, where I enjoy solving problems across a wide range of technologies. I thrive in collaborative environments alongside teammates who care deeply about the work.",
 };
 
 export const EXPERIENCE: ResumeCompany[] = [
   {
     company: "GitHub",
     companyUrl: "https://github.com",
-    location: "Remote",
+    location: "San Francisco, CA, United States",
     description:
       "GitHub is a developer platform for building, shipping and maintaining software.",
     positions: [
       {
         role: "Software Engineer",
         employmentType: "Full-time",
-        location: "Chicago, IL, United States",
+        location: "Chicago, IL, United States · Remote",
         startDate: "Jun 2025",
         endDate: "Present",
         groups: [
@@ -75,7 +75,7 @@ export const EXPERIENCE: ResumeCompany[] = [
       {
         role: "Software Engineer",
         employmentType: "Full-time",
-        location: "Toronto, ON, Canada",
+        location: "Toronto, ON, Canada · Remote",
         startDate: "Jun 2023",
         endDate: "Jun 2025",
         highlights: [
@@ -90,7 +90,7 @@ export const EXPERIENCE: ResumeCompany[] = [
   {
     company: "Andela",
     companyUrl: "https://andela.com",
-    location: "Lagos, Nigeria",
+    location: "New York, NY, United States",
     description:
       "Andela is a software-engineering outsourcing company; I worked as an embedded contractor on its clients' engineering teams.",
     positions: [
@@ -155,7 +155,7 @@ export const EXPERIENCE: ResumeCompany[] = [
   },
   {
     company: "Headliner",
-    location: "San Francisco, CA, USA",
+    location: "San Francisco, CA, United States",
     description:
       "Headliner (formerly Agoratix) is an event-ticketing service for buying, selling and bidding on tickets.",
     positions: [
@@ -174,4 +174,33 @@ export const EXPERIENCE: ResumeCompany[] = [
   },
 ];
 
-export const EDUCATION: ResumeCompany[] = [];
+export const SKILLS: string[] = [
+  "Go",
+  "Ruby on Rails",
+  "Scala",
+  "JavaScript",
+  "React",
+  "SQL",
+  "KQL",
+  "Apache Spark",
+  "Azure Cosmos DB",
+  "Azure Data Explorer",
+  "Kubernetes",
+  "Docker",
+  "Terraform",
+  "Test-Driven Development",
+  "CI/CD",
+];
+
+export const EDUCATION: ResumeCompany[] = [
+  {
+    company: "University of Nigeria, Nsukka",
+    positions: [
+      {
+        role: "BSc, Computer Science",
+        startDate: "Sep 2009",
+        endDate: "Jun 2013",
+      },
+    ],
+  },
+];
