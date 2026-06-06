@@ -4,6 +4,7 @@ import Header from "@/components/Header.astro";
 import Footer from "@/components/Footer.astro";
 import Breadcrumb from "@/components/Breadcrumb.astro";
 import { SITE } from "@/config";
+import { SOCIALS } from "@/constants";
 import {
   INTRO,
   EXPERIENCE,
@@ -15,29 +16,67 @@ const sections: { title: string; companies: ResumeCompany[] }[] = [
   { title: "Experience", companies: EXPERIENCE },
   { title: "Education", companies: EDUCATION },
 ].filter(section => section.companies.length > 0);
+
+const metaDescription =
+  "Emmanuel Chigbo — Software Engineer at GitHub working across the billing platform and Copilot product analytics, with prior experience at Andela and Headliner.";
+
+// Contact pills, ordered for a résumé, sourced from the shared socials list.
+const contacts = ["LinkedIn", "GitHub", "Mail"].flatMap(name => {
+  const social = SOCIALS.find(s => s.name === name);
+  if (!social) return [];
+  return [
+    {
+      label: social.name === "Mail" ? "Email" : social.name,
+      href: social.href,
+      external: !social.href.startsWith("mailto:"),
+    },
+  ];
+});
+
+const profileSchema = {
+  "@context": "https://schema.org",
+  "@type": "ProfilePage",
+  mainEntity: {
+    "@type": "Person",
+    name: SITE.author,
+    jobTitle: "Software Engineer",
+    worksFor: { "@type": "Organization", name: "GitHub" },
+    url: SITE.website,
+    sameAs: SOCIALS.filter(s => !s.href.startsWith("mailto:")).map(s => s.href),
+  },
+};
 ---
 
-<Layout title={`About | ${SITE.title}`}>
+<Layout title={`About | ${SITE.title}`} description={metaDescription}>
   <Header />
   <Breadcrumb />
   <main id="main-content" class="app-layout">
     <section id="about" class="about-content mb-28 max-w-app">
       <header class="mb-12">
-        <h1 class="text-2xl font-bold sm:text-3xl">{INTRO.heading}</h1>
+        <h1 class="text-2xl font-bold sm:text-3xl no-print">{INTRO.heading}</h1>
         <p class="mt-4 text-base leading-relaxed opacity-90">{INTRO.body}</p>
-        {
-          SITE.linkedIn && (
-            <a
-              href={SITE.linkedIn}
-              target="_blank"
-              rel="noopener noreferrer"
-              class="mt-5 inline-flex items-center gap-2 rounded-full border border-border/40 bg-muted/20 px-3.5 py-1.5 text-sm transition hover:border-accent hover:text-accent"
-            >
-              View on LinkedIn
-              <span aria-hidden="true">↗</span>
-            </a>
-          )
-        }
+        <div class="mt-6 flex flex-wrap items-center gap-2.5 no-print">
+          {
+            contacts.map(contact => (
+              <a
+                href={contact.href}
+                target={contact.external ? "_blank" : undefined}
+                rel={contact.external ? "noopener noreferrer" : undefined}
+                class="inline-flex items-center gap-1.5 rounded-full border border-border/40 bg-muted/20 px-3.5 py-1.5 text-sm transition hover:border-accent hover:text-accent"
+              >
+                {contact.label}
+                {contact.external && <span aria-hidden="true">↗</span>}
+              </a>
+            ))
+          }
+          <button
+            id="print-resume"
+            type="button"
+            class="no-print inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 text-sm text-accent transition hover:bg-accent/20"
+          >
+            Download PDF
+          </button>
+        </div>
       </header>
 
       {
@@ -145,4 +184,44 @@ const sections: { title: string; companies: ResumeCompany[] }[] = [
     </section>
   </main>
   <Footer />
+
+  <script
+    type="application/ld+json"
+    is:inline
+    set:html={JSON.stringify(profileSchema)}
+  />
+
+  <script>
+    document.addEventListener("astro:page-load", () => {
+      document
+        .getElementById("print-resume")
+        ?.addEventListener("click", () => window.print());
+    });
+  </script>
+
+  <style is:global>
+    @media print {
+      html,
+      html[data-theme="light"],
+      html[data-theme="dark"] {
+        --background: #ffffff;
+        --foreground: #1a1a1a;
+        --accent: #0b3d91;
+        --muted: #ececec;
+        --border: #9aa0a6;
+      }
+
+      #skip-to-content,
+      #main-header,
+      nav[aria-label="breadcrumb"],
+      footer,
+      .no-print {
+        display: none !important;
+      }
+
+      #about {
+        margin-bottom: 0 !important;
+      }
+    }
+  </style>
 </Layout>

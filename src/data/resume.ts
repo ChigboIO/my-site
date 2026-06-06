@@ -45,7 +45,7 @@ export const EXPERIENCE: ResumeCompany[] = [
     companyUrl: "https://github.com",
     location: "Remote",
     description:
-      "GitHub is the world’s leading platform for agentic software development — powered by Copilot to build, scale, and deliver secure software.",
+      "GitHub is a developer platform for building, shipping and maintaining software.",
     positions: [
       {
         role: "Software Engineer",
@@ -92,7 +92,7 @@ export const EXPERIENCE: ResumeCompany[] = [
     companyUrl: "https://andela.com",
     location: "Lagos, Nigeria",
     description:
-      "Andela is a software engineering outsourcing company. I worked as an embedded contractor on the engineering teams of several Andela clients — GitHub, Fundera, Hingeto and Daybear.",
+      "Andela is a software-engineering outsourcing company; I worked as an embedded contractor on its clients' engineering teams.",
     positions: [
       {
         role: "Senior Software Engineer",
@@ -144,7 +144,7 @@ export const EXPERIENCE: ResumeCompany[] = [
           },
           {
             label: "Andela",
-            dateRange: "Oct 2015 - July 2016",
+            dateRange: "Oct 2015 - Jul 2016",
             highlights: [
               "Helped build an internal application and placement tool used to select and assign developers to new client projects.",
             ],
@@ -157,7 +157,7 @@ export const EXPERIENCE: ResumeCompany[] = [
     company: "Headliner",
     location: "San Francisco, CA, USA",
     description:
-      "Headliner (formerly Agoratix) is a sophisticated event-ticketing service that lets concert fans buy, sell and bid on tickets.",
+      "Headliner (formerly Agoratix) is an event-ticketing service for buying, selling and bidding on tickets.",
     positions: [
       {
         role: "Contract Software Engineer",
