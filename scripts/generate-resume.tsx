@@ -7,6 +7,8 @@
  * Output: public/Emmanuel-Chigbo-Resume.pdf (phone-less; override via argv[2]).
  * Pass `--full` to inject the phone from private/profile.local.json and write to
  * private/Emmanuel-Chigbo-Resume.pdf instead.
+ * Pass `--single` to render the single-column, ATS-optimized variant instead
+ * (writes ...-Resume-Single-Column.pdf). Combine with `--full` for the private copy.
  * Exits non-zero if the result is not exactly one page.
  */
 import React from "react";
@@ -96,14 +98,28 @@ const st = StyleSheet.create({
   // Negative top pulls the company blurb up to hug the role line; the bottom
   // margin puts the "little space" after the blurb, before the body.
   note: { fontFamily: "Times-Italic", fontSize: 9, color: GRAY, marginTop: -3, marginBottom: 4 },
-  grpL: { fontFamily: "Times-Bold", fontSize: 8, color: MUTED, marginTop: 5 },
+  grpL: { fontFamily: "Times-Bold", fontSize: 8, color: MUTED, marginTop: 3 },
 
   bulletRow: { flexDirection: "row", marginTop: 1.5 },
   bulletDot: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, width: 11 },
   bulletText: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, flex: 1, lineHeight: 1.26 },
 
-  runin: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, marginTop: 5, lineHeight: 1.26 },
+  runin: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, marginTop: 3, lineHeight: 1.26 },
   runinLabel: { fontFamily: "Times-Bold", fontSize: 8, color: MUTED },
+
+  // --- single-column (ATS) variant ---
+  aHeader: { marginBottom: 2 },
+  aName: { fontFamily: "Times-Bold", fontSize: 22, color: TEAL },
+  aTitle: { fontFamily: "Times-Italic", fontSize: 11.5, color: TEAL, marginTop: 2 },
+  scH: { fontFamily: "Times-Bold", fontSize: 12.5, color: TEAL, marginTop: 5 },
+  scRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 2, marginBottom: 2.5 },
+  aSummary: { fontFamily: "Times-Roman", fontSize: 9.6, color: INK, textAlign: "justify", lineHeight: 1.26 },
+  infoBlock: { marginTop: 3 },
+  infoRow: { flexDirection: "row", marginTop: 1.5 },
+  infoLabel: { fontFamily: "Times-Bold", fontSize: 9.2, color: MUTED, width: 54 },
+  infoVal: { fontFamily: "Times-Roman", fontSize: 9.6, color: INK },
+  infoLink: { fontFamily: "Times-Roman", fontSize: 9.6, color: INK, textDecoration: "none" },
+  skillsFlow: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, lineHeight: 1.25, marginTop: 1 },
 });
 
 function Bullet({ children }: { children: string }) {
@@ -166,14 +182,14 @@ function PositionBody({ position }: { position: ResumePosition }) {
 function Entry({
   company,
   position,
-  first,
+  spacing = 13,
 }: {
   company: ResumeCompany;
   position: ResumePosition;
-  first: boolean;
+  spacing?: number;
 }) {
   return (
-    <View style={first ? undefined : { marginTop: 11 }} wrap={false}>
+    <View style={{ marginBottom: spacing }} wrap={false}>
       <View style={st.roleRow}>
         <Text style={st.roleLine}>
           <Text style={st.roleName}>{position.role}</Text>
@@ -267,10 +283,95 @@ function Resume({ phone }: { phone?: string }) {
             </View>
             <View style={st.secRule} />
             {entries.map(({ company, position }, i) => (
-              <Entry key={i} company={company} position={position} first={i === 0} />
+              <Entry key={i} company={company} position={position} />
             ))}
           </View>
         </View>
+      </Page>
+    </Document>
+  );
+}
+
+function SectionHeader({ children }: { children: React.ReactNode }) {
+  return (
+    <>
+      <Text style={st.scH}>{children}</Text>
+      <View style={st.scRule} />
+    </>
+  );
+}
+
+// Single-column, ATS-optimized variant. Linear reading order avoids the
+// column-interleaving that simple résumé parsers hit with the two-column layout.
+// Order: name/title -> personal info (grid) -> summary -> experience ->
+// education -> skills (horizontal flow). Reuses the shared Entry/Bullet blocks.
+function SingleColumnResume({ phone }: { phone?: string }) {
+  const p = RESUME_PROFILE;
+  const entries: { company: ResumeCompany; position: ResumePosition }[] =
+    EXPERIENCE.flatMap(c => c.positions.map(position => ({ company: c, position })));
+  const contacts: { label: string; value: string; href?: string }[] = [
+    { label: "Email", value: p.email, href: `mailto:${p.email}` },
+    ...(phone
+      ? [{ label: "Phone", value: phone, href: `tel:+1${phone.replace(/\D/g, "")}` }]
+      : []),
+    { label: "GitHub", value: p.github.label, href: p.github.url },
+    { label: "LinkedIn", value: p.linkedin.label, href: p.linkedin.url },
+    { label: "Location", value: p.address },
+  ];
+
+  return (
+    <Document title={`${p.name} - Resume`} author={p.name}>
+      <Page size="A4" style={st.page}>
+        <View style={st.aHeader}>
+          <Text style={st.aName}>{p.name}</Text>
+          <Text style={st.aTitle}>{p.title}</Text>
+        </View>
+
+        <SectionHeader>Personal Info</SectionHeader>
+        <View style={st.infoBlock}>
+          {contacts.map((c, i) => (
+            <View key={i} style={st.infoRow}>
+              <Text style={st.infoLabel}>{c.label}</Text>
+              {c.href ? (
+                <Link src={c.href} style={st.infoLink}>
+                  {c.value}
+                </Link>
+              ) : (
+                <Text style={st.infoVal}>{c.value}</Text>
+              )}
+            </View>
+          ))}
+        </View>
+
+        <SectionHeader>Summary</SectionHeader>
+        <Text style={st.aSummary}>{clean(p.summary)}</Text>
+
+        <SectionHeader>Experience</SectionHeader>
+        {entries.map(({ company, position }, i) => (
+          <Entry key={i} company={company} position={position} spacing={8} />
+        ))}
+
+        <SectionHeader>Education</SectionHeader>
+        {EDUCATION.map((c, i) =>
+          c.positions.map((pos, j) => (
+            <View
+              key={`${i}-${j}`}
+              style={i === 0 && j === 0 ? undefined : { marginTop: 6 }}
+            >
+              <View style={st.roleRow}>
+                <Text style={st.roleLine}>
+                  <Text style={st.roleName}>{pos.role}</Text>
+                  <Text style={st.roleDot}>{"  \u00b7  "}</Text>
+                  <Text style={st.roleCompany}>{c.company}</Text>
+                </Text>
+                <Text style={st.dateR}>{dateOf(pos)}</Text>
+              </View>
+            </View>
+          ))
+        )}
+
+        <SectionHeader>Skills</SectionHeader>
+        <Text style={st.skillsFlow}>{SKILLS.join("  \u00b7  ")}</Text>
       </Page>
     </Document>
   );
@@ -296,12 +397,12 @@ function loadPrivatePhone(): string | undefined {
 // An explicit output path may be passed as a positional arg to override the default.
 const args = process.argv.slice(2);
 const full = args.includes("--full");
+const single = args.includes("--single");
 const explicitOut = args.find(a => !a.startsWith("--"));
-const out =
-  explicitOut ??
-  (full
-    ? "private/Emmanuel-Chigbo-Resume.pdf"
-    : "public/Emmanuel-Chigbo-Resume.pdf");
+const baseName = single
+  ? "Emmanuel-Chigbo-Resume-Single-Column.pdf"
+  : "Emmanuel-Chigbo-Resume.pdf";
+const out = explicitOut ?? `${full ? "private" : "public"}/${baseName}`;
 
 const phone = full ? loadPrivatePhone() : undefined;
 if (full && !phone) {
@@ -324,13 +425,16 @@ if (full) {
 }
 
 fs.mkdirSync(path.dirname(out), { recursive: true });
-const buf = await renderToBuffer(<Resume phone={phone} />);
+const buf = await renderToBuffer(
+  single ? <SingleColumnResume phone={phone} /> : <Resume phone={phone} />
+);
 fs.writeFileSync(out, buf);
 
 const pages = (buf.toString("latin1").match(/\/Type\s*\/Page(?![s])/g) || []).length;
+const layout = single ? "single-column" : "two-column";
 const variant = full
-  ? `full${phone ? ", with phone" : ", NO phone (missing private file)"}`
-  : "public, phone-less";
+  ? `${layout}, full${phone ? ", with phone" : ", NO phone (missing private file)"}`
+  : `${layout}, public, phone-less`;
 console.log(
   `wrote ${out} (${buf.length} bytes, ${pages} page${pages === 1 ? "" : "s"}, ${variant})`
 );

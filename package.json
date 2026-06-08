@@ -4,12 +4,14 @@
   "version": "1.0.0",
   "scripts": {
     "dev": "astro dev",
-    "build": "npm run resume:pdf && astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
+    "build": "npm run resume:pdf && npm run resume:pdf:single && astro check && astro build && pagefind --site dist && cp -r dist/pagefind public/",
     "preview": "astro preview",
     "sync": "astro sync",
     "astro": "astro",
     "resume:pdf": "tsx scripts/generate-resume.tsx",
     "resume:pdf:full": "tsx scripts/generate-resume.tsx --full",
+    "resume:pdf:single": "tsx scripts/generate-resume.tsx --single",
+    "resume:pdf:single:full": "tsx scripts/generate-resume.tsx --single --full",
     "format:check": "prettier --check .",
     "format": "prettier --write .",
     "lint": "eslint ."
