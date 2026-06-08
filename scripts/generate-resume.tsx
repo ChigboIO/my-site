@@ -59,7 +59,7 @@ const st = StyleSheet.create({
   sidebar: { width: SIDEBAR_W, paddingRight: 4 },
   main: { flex: 1, marginLeft: GUTTER },
 
-  sideH: { fontFamily: "Times-Bold", fontSize: 12, color: TEAL, marginTop: 11 },
+  sideH: { fontFamily: "Times-Bold", fontSize: 11, color: TEAL, letterSpacing: 1.2, textTransform: "uppercase", marginTop: 11 },
   rule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 2, marginBottom: 6 },
 
   label: { fontFamily: "Times-Bold", fontSize: 9.2, color: INK, marginTop: 5.5 },
@@ -82,7 +82,7 @@ const st = StyleSheet.create({
   },
 
   secHeadRow: { flexDirection: "row", alignItems: "flex-end", marginTop: 8 },
-  secH: { fontFamily: "Times-Bold", fontSize: 14, color: TEAL },
+  secH: { fontFamily: "Times-Bold", fontSize: 13, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase" },
   secRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 3, marginBottom: 7 },
 
   roleRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
@@ -111,7 +111,7 @@ const st = StyleSheet.create({
   aHeader: { marginBottom: 2 },
   aName: { fontFamily: "Times-Bold", fontSize: 22, color: TEAL },
   aTitle: { fontFamily: "Times-Italic", fontSize: 11.5, color: TEAL, marginTop: 2 },
-  scH: { fontFamily: "Times-Bold", fontSize: 12.5, color: TEAL, marginTop: 5 },
+  scH: { fontFamily: "Times-Bold", fontSize: 11, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase", marginTop: 5 },
   scRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 2, marginBottom: 2.5 },
   aSummary: { fontFamily: "Times-Roman", fontSize: 9.6, color: INK, textAlign: "justify", lineHeight: 1.26 },
   infoBlock: { marginTop: 3 },
@@ -244,7 +244,7 @@ function Resume({ phone }: { phone?: string }) {
 
         <View style={st.columns}>
           <View style={st.sidebar}>
-            <Text style={st.sideH}>Personal Info</Text>
+            <Text style={st.sideH}>Contact</Text>
             <View style={st.rule} />
             <Contact label="Email" value={p.email} href={`mailto:${p.email}`} />
             {phone ? (
@@ -327,7 +327,7 @@ function SingleColumnResume({ phone }: { phone?: string }) {
           <Text style={st.aTitle}>{p.title}</Text>
         </View>
 
-        <SectionHeader>Personal Info</SectionHeader>
+        <SectionHeader>Contact</SectionHeader>
         <View style={st.infoBlock}>
           {contacts.map((c, i) => (
             <View key={i} style={st.infoRow}>
