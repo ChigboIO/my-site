@@ -53,9 +53,9 @@ const profileSchema = {
   <main id="main-content" class="app-layout">
     <section id="about" class="about-content mb-28 max-w-app">
       <header class="mb-12">
-        <h1 class="text-2xl font-bold sm:text-3xl no-print">{INTRO.heading}</h1>
+        <h1 class="text-2xl font-bold sm:text-3xl">{INTRO.heading}</h1>
         <p class="mt-4 text-base leading-relaxed opacity-90">{INTRO.body}</p>
-        <div class="mt-6 flex flex-wrap items-center gap-2.5 no-print">
+        <div class="mt-6 flex flex-wrap items-center gap-2.5">
           {
             contacts.map(contact => (
               <a
@@ -69,13 +69,14 @@ const profileSchema = {
               </a>
             ))
           }
-          <button
-            id="print-resume"
-            type="button"
-            class="no-print inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 text-sm text-accent transition hover:bg-accent/20"
+          <a
+            href="/Emmanuel-Chigbo-Resume.pdf"
+            download
+            class="inline-flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent/10 px-3.5 py-1.5 text-sm text-accent transition hover:bg-accent/20"
           >
-            Print
-          </button>
+            Download PDF
+            <span aria-hidden="true">↓</span>
+          </a>
         </div>
       </header>
 
@@ -228,38 +229,4 @@ const profileSchema = {
     is:inline
     set:html={JSON.stringify(profileSchema)}
   />
-
-  <script>
-    document.addEventListener("astro:page-load", () => {
-      document
-        .getElementById("print-resume")
-        ?.addEventListener("click", () => window.print());
-    });
-  </script>
-
-  <style is:global>
-    @media print {
-      html,
-      html[data-theme="light"],
-      html[data-theme="dark"] {
-        --background: #ffffff;
-        --foreground: #1a1a1a;
-        --accent: #0b3d91;
-        --muted: #ececec;
-        --border: #9aa0a6;
-      }
-
-      #skip-to-content,
-      #main-header,
-      nav[aria-label="breadcrumb"],
-      footer,
-      .no-print {
-        display: none !important;
-      }
-
-      #about {
-        margin-bottom: 0 !important;
-      }
-    }
-  </style>
 </Layout>
