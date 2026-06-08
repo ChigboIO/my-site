@@ -69,6 +69,12 @@ const profileSchema = {
               </a>
             ))
           }
+          {/*
+            Résumé PDF download — intentionally disabled. The phone-less PDF is
+            still generated at build time and served at /Emmanuel-Chigbo-Resume.pdf
+            (unlisted), so uncomment this to surface a download button again.
+          */}
+          {/*
           <a
             href="/Emmanuel-Chigbo-Resume.pdf"
             download
@@ -77,6 +83,7 @@ const profileSchema = {
             Download PDF
             <span aria-hidden="true">↓</span>
           </a>
+          */}
         </div>
       </header>
 

@@ -97,7 +97,7 @@ export const EXPERIENCE: ResumeCompany[] = [
           {
             label: "Copilot Metrics",
             highlights: [
-              "Added pull-request metrics to the Copilot Metrics API, giving organization admins visibility into PRs created, reviewed and merged by both engineers and the Copilot agent.",
+              "Added pull-request metrics to the Copilot Metrics API, giving organization admins visibility into PRs created, reviewed and merged by engineers and the Copilot agent.",
               "Built and launched Copilot Code Review metrics, surfacing AI-reviewed PR counts and median time-to-merge for customers.",
               "Defined an availability SLO with paging alerts and instrumented the metrics dashboard, closing a gap that had let an outage go undetected.",
             ],
@@ -111,7 +111,6 @@ export const EXPERIENCE: ResumeCompany[] = [
             highlights: [
               "Led a two-year, zero-impact migration off a legacy billing service — cutting billing storage 90% (43TB → 2TB), reclaiming 800+ CPU cores and 360GB of memory, and removing 65K lines of code.",
               "Re-architected the usage-metering pipeline to reuse shared monthly aggregations, reducing API throttling errors across the billing platform by 45% and daily database cost by 8%.",
-              "Removed daily usage aggregations that drove 30% of database cost while serving under 1% of requests, cutting that spend by 30%.",
             ],
             pdfHighlights: [
               "Led a two-year, zero-impact migration off a legacy billing service — cutting billing storage 90% (43TB → 2TB), reclaiming 800+ CPU cores and 360GB of memory, and removing 65K lines of code.",
@@ -127,10 +126,9 @@ export const EXPERIENCE: ResumeCompany[] = [
         startDate: "Jun 2023",
         endDate: "Jun 2025",
         highlights: [
-          "Led a team to clean up and restructure several CosmosDB data models, improving efficiency and significantly reducing total infrastructure cost.",
-          "Built tooling and a metrics system for setting up monitors on our CosmosDB resource consumption.",
-          "Led a team to build tools for migrating customers from our legacy billing service to a new one at scale, with minimal disruption to their billing experience.",
-          "Partnered with product teams to integrate Codespaces with the billing platform API, ensuring accurate usage billing.",
+          "Led a team to restructure several CosmosDB data models, improving efficiency and significantly reducing infrastructure cost.",
+          "Led a team to build tools that migrated customers off the legacy billing service at scale, with minimal disruption.",
+          "Partnered with product teams to integrate Codespaces with the billing platform API for accurate usage billing.",
         ],
         pdfHighlights: [
           "Led a team to restructure several CosmosDB data models, improving efficiency and significantly reducing infrastructure cost.",

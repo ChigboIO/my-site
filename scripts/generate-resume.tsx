@@ -18,8 +18,6 @@ import {
   View,
   Text,
   Link,
-  Svg,
-  Polygon,
   StyleSheet,
   renderToBuffer,
 } from "@react-pdf/renderer";
@@ -82,7 +80,7 @@ const st = StyleSheet.create({
   },
 
   secHeadRow: { flexDirection: "row", alignItems: "flex-end", marginTop: 8 },
-  secH: { fontFamily: "Times-Bold", fontSize: 14, color: TEAL, marginLeft: 4 },
+  secH: { fontFamily: "Times-Bold", fontSize: 14, color: TEAL },
   secRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 3, marginBottom: 7 },
 
   roleRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
@@ -107,14 +105,6 @@ const st = StyleSheet.create({
   runin: { fontFamily: "Times-Roman", fontSize: 9.5, color: INK, marginTop: 5, lineHeight: 1.26 },
   runinLabel: { fontFamily: "Times-Bold", fontSize: 8, color: MUTED },
 });
-
-function Flag() {
-  return (
-    <Svg width={15} height={11}>
-      <Polygon points="0,0 14,0 10,5.5 14,11 0,11" fill={TEAL} />
-    </Svg>
-  );
-}
 
 function Bullet({ children }: { children: string }) {
   return (
@@ -273,7 +263,6 @@ function Resume({ phone }: { phone?: string }) {
           <View style={st.main}>
             <Text style={st.summary}>{clean(p.summary)}</Text>
             <View style={st.secHeadRow}>
-              <Flag />
               <Text style={st.secH}>Experience</Text>
             </View>
             <View style={st.secRule} />
