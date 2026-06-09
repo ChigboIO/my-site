@@ -245,7 +245,7 @@ Redesigned back button with integrated breadcrumb navigation:
 
 **File:** `src/components/Breadcrumb.astro`
 
-Standalone breadcrumb component (used in `Main.astro`, `AboutLayout.astro`) redesigned with matching style:
+Standalone breadcrumb component (used in `Main.astro`, `about.astro`) redesigned with matching style:
 
 - Home SVG icon instead of text "Home".
 - Chevron SVG separators (replaces `»` characters).
@@ -325,30 +325,32 @@ Complete visual overhaul of the tags listing page:
 - Post count per tag is calculated via `getPostsByTag` and displayed with a bold number + label.
 - Replaced previous `Tag.astro` component usage with inline card rendering.
 
-## 14. About Page — Full Redesign with Interactive Aurora Effects
+## 14. About Page — Data-Driven Resume
 
 **Files:**
-- `src/layouts/AboutLayout.astro`
-- `src/pages/about.md`
+- `src/pages/about.astro`
+- `src/data/resume.ts`
 
-### Layout (`AboutLayout.astro`)
+The About page is a structured resume/timeline. Content lives in
+`src/data/resume.ts` (intro, experience, education) and is rendered by
+`src/pages/about.astro` using the shared `Layout.astro`.
 
-Complete hero redesign with interactive effects:
+### Data (`src/data/resume.ts`)
 
-- **Aurora orbs:** 3 floating radial-gradient orbs with independent drift animations and `blur(60px)`.
-- **Mouse-following aurora:** 400px orb that tracks cursor inside the hero via JS (`--mx`/`--my` CSS vars), `blur(50px)`, fades in/out on enter/leave.
-- **Avatar ring:** `conic-gradient` ring with continuous `rotate()` animation. Inner container counter-rotates to keep emoji static. Pulsing glow halo (`radial-gradient` with `scale` animation).
-- **Badges:** Each badge has a `::before` pseudo-element with a mouse-reactive radial glow (`--bx`/`--by` CSS vars set via JS), creating a spotlight effect on hover. Elevation + accent border glow + inset highlight on hover.
-- **Content headings:** `h2::after` underline with `linear-gradient` accent + `box-shadow` glow.
+- `INTRO` — heading + intro paragraph.
+- `EXPERIENCE` / `EDUCATION` — arrays of `ResumeEntry` objects
+  (`role`, `company`, optional `companyUrl`, `location`, `startDate`,
+  `endDate`, `description`, optional `highlights`).
+- Update the resume by editing this one file; the page regenerates on build.
 
-### Content (`about.md`)
+### Page (`src/pages/about.astro`)
 
-Rewritten from default AstroPaper template to personalized content as Chigbo:
-
-- Introduction as developer, student, and gamer.
-- Sections: ¿Quién soy?, Lo que hago (web dev, open source, continuous learning), Gaming, Este blog (Devosfera purpose).
-- Links to real social profiles (GitHub, X, LinkedIn).
-- Closing quote in blockquote style.
+- Renders each non-empty section as a vertical timeline (`border-s` line with
+  accent dot markers).
+- Per entry: role @ company (linked), right-aligned date range
+  (`startDate — endDate ?? "Present"`), location, description, optional
+  highlight bullets.
+- Header includes a "View on LinkedIn" button sourced from `SITE.linkedIn`.
 
 ## 19. Archives Page — Full Redesign with Timeline & Interactive Aurora
 

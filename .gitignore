@@ -29,3 +29,8 @@ pnpm-debug.log*
 # pagefind
 
 public/pagefind
+
+# private resume data + full PDF output (with phone) — never committed/published
+private/*
+!private/README.md
+!private/profile.local.example.json
