@@ -51,7 +51,7 @@ const st = StyleSheet.create({
     fontFamily: "Times-Roman",
     color: INK,
   },
-  header: { marginBottom: 12 },
+  header: { marginBottom: 9 },
   name: { fontFamily: "Times-Bold", fontSize: 25, color: TEAL },
   title: { fontFamily: "Times-Italic", fontSize: 12.5, color: TEAL, marginTop: 2 },
 
@@ -78,12 +78,12 @@ const st = StyleSheet.create({
     fontSize: 10,
     color: INK,
     textAlign: "justify",
-    lineHeight: 1.34,
+    lineHeight: 1.28,
   },
 
-  secHeadRow: { flexDirection: "row", alignItems: "flex-end", marginTop: 8 },
-  secH: { fontFamily: "Times-Bold", fontSize: 13, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase" },
-  secRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 3, marginBottom: 7 },
+  secHeadRow: { flexDirection: "row", alignItems: "flex-end", marginTop: 5 },
+  secH: { fontFamily: "Times-Bold", fontSize: 11, color: TEAL, letterSpacing: 1.5, textTransform: "uppercase" },
+  secRule: { borderBottomWidth: 0.7, borderBottomColor: RULE, marginTop: 3, marginBottom: 5 },
 
   roleRow: { flexDirection: "row", alignItems: "flex-start", justifyContent: "space-between" },
   roleLine: { flex: 1, paddingRight: 8, lineHeight: 1.18 },
@@ -182,7 +182,7 @@ function PositionBody({ position }: { position: ResumePosition }) {
 function Entry({
   company,
   position,
-  spacing = 13,
+  spacing = 9,
 }: {
   company: ResumeCompany;
   position: ResumePosition;
@@ -277,6 +277,8 @@ function Resume({ phone }: { phone?: string }) {
           </View>
 
           <View style={st.main}>
+            <Text style={[st.secH, { marginTop: 11 }]}>Summary</Text>
+            <View style={st.secRule} />
             <Text style={st.summary}>{clean(p.summary)}</Text>
             <View style={st.secHeadRow}>
               <Text style={st.secH}>Experience</Text>
